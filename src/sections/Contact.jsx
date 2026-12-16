@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { FiSend } from 'react-icons/fi';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moewllvy';
@@ -183,10 +183,10 @@ function Contact() {
 
           <button
             type="submit"
-            className="btn-cta-filled w-100 d-flex align-items-center justify-content-center gap-2 mt-4"
+            className="btn-cta-filled contact-submit-button w-100 d-flex align-items-center justify-content-center gap-2 mt-4"
             disabled={isSubmitting}
           >
-            <FiSend />
+            <FiArrowUpRight aria-hidden="true" />
             {isSubmitting ? 'Sending...' : 'Send Message'}
           </button>
         </form>

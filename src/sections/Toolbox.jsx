@@ -1,6 +1,22 @@
 import toolbox from '../data/toolbox';
 
 function Toolbox() {
+  const renderToolSet = (isDuplicate = false) =>
+    toolbox.map((tool) => {
+      const Icon = tool.icon;
+
+      return (
+        <span
+          className="toolbox-logo-tile"
+          key={`${tool.name}${isDuplicate ? '-duplicate' : ''}`}
+          role="img"
+          aria-label={tool.name}
+        >
+          <Icon size={34} color={tool.color} aria-hidden="true" />
+        </span>
+      );
+    });
+
   return (
     <section id="toolbox" className="toolbox-section">
       <div className="text-center mb-5">
@@ -10,19 +26,24 @@ function Toolbox() {
         </p>
       </div>
 
-      <div className="row g-4">
-        {toolbox.map((tool) => {
-          const Icon = tool.icon;
-          return (
-            <div className="col-12 col-md-6 col-lg-3" key={tool.name}>
-              <div className="toolbox-card h-100">
-                <Icon size={40} color={tool.color} className="mb-3" />
-                <h3>{tool.name}</h3>
-                <p>{tool.description}</p>
-              </div>
+      <div className="toolbox-marquees">
+        <div className="toolbox-marquee" role="group" aria-label="Tools scrolling right to left">
+          <div className="toolbox-marquee-track">
+            <div className="toolbox-marquee-set">{renderToolSet()}</div>
+            <div className="toolbox-marquee-set" aria-hidden="true">
+              {renderToolSet(true)}
             </div>
-          );
-        })}
+          </div>
+        </div>
+
+        <div className="toolbox-marquee toolbox-marquee-reverse" aria-hidden="true">
+          <div className="toolbox-marquee-track">
+            <div className="toolbox-marquee-set">{renderToolSet()}</div>
+            <div className="toolbox-marquee-set" aria-hidden="true">
+              {renderToolSet(true)}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

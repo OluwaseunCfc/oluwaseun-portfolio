@@ -414,29 +414,70 @@ body {
   border-top: 1px solid var(--color-border);
 }
 
-.toolbox-card {
+.toolbox-marquees {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.toolbox-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.toolbox-marquee-track,
+.toolbox-marquee-set {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+
+.toolbox-marquee-track {
+  animation: toolbox-scroll-left 32s linear infinite;
+}
+
+.toolbox-marquee-reverse .toolbox-marquee-track {
+  animation-name: toolbox-scroll-right;
+  animation-duration: 36s;
+}
+
+.toolbox-marquee-set {
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.toolbox-logo-tile {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: 0 0 4.5rem;
+  display: grid;
+  place-items: center;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  padding: 1.5rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
+  border-radius: 0.875rem;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.toolbox-card:hover {
+.toolbox-logo-tile:hover {
   border-color: var(--color-emerald);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
-.toolbox-card p {
-  font-family: 'Inter', sans-serif;
-  text-align: center;
-  font-size: 1rem;
-  color: var(--color-text-muted);
-  margin: 0;
+@keyframes toolbox-scroll-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes toolbox-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 /* ===== Projects ===== */
@@ -642,6 +683,40 @@ body {
   padding: 2.5rem;
 }
 
+.contact-submit-button {
+  min-height: 3.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-submit-button:hover:not(:disabled) {
+  opacity: 1;
+  color: #111827;
+  background-color: #34D399;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(16, 185, 129, 0.24);
+}
+
+.contact-submit-button:focus-visible {
+  outline: 3px solid rgba(16, 185, 129, 0.4);
+  outline-offset: 3px;
+}
+
+.contact-submit-button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.contact-submit-button svg {
+  transition: transform 0.2s ease;
+}
+
+.contact-submit-button:hover:not(:disabled) svg {
+  transform: translate(2px, -2px);
+}
+
 .form-label-custom {
   display: block;
   font-family: 'Inter', sans-serif;
@@ -710,6 +785,43 @@ body {
 @media (max-width: 576px) {
   .contact-form-wrapper {
     padding: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .toolbox-marquees {
+    gap: 0.875rem;
+  }
+
+  .toolbox-logo-tile {
+    width: 3.75rem;
+    height: 3.75rem;
+    flex-basis: 3.75rem;
+  }
+
+  .toolbox-logo-tile svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbox-marquee-track {
+    animation: none;
+  }
+
+  .toolbox-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toolbox-marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .contact-submit-button,
+  .contact-submit-button svg {
+    transition: none;
   }
 }
 
