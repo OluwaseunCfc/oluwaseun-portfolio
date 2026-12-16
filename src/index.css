@@ -365,7 +365,7 @@ body {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1.25rem;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -375,15 +375,15 @@ body {
 }
 
 .service-icon {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 0.5rem;
   background-color: rgba(16, 185, 129, 0.1);
   color: var(--color-emerald);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .service-card h3 {
