@@ -1,7 +1,9 @@
+
 import { useState } from 'react';
 import { FiSend } from 'react-icons/fi';
+import { toast } from 'react-toastify';
 
-const WHATSAPP_NUMBER = '2348050426392'; // no + or leading 0, WhatsApp format
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moewllvy';
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -12,10 +14,15 @@ function Contact() {
   });
 
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const validate = () => {
@@ -27,7 +34,9 @@ function Contact() {
 
     if (!formData.email.trim()) {
       newErrors.email = 'Email address is required.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
+    ) {
       newErrors.email = 'Enter a valid email address.';
     }
 
@@ -38,7 +47,7 @@ function Contact() {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const validationErrors = validate();
@@ -48,13 +57,49 @@ function Contact() {
       return;
     }
 
-    const text = `Hello Oluwaseun, my name is ${formData.fullName}.%0A%0AEmail: ${formData.email}%0APhone: ${formData.phone || 'Not provided'}%0A%0AMessage: ${formData.message}`;
+    setIsSubmitting(true);
 
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          _subject: `New Portfolio Enquiry from ${formData.fullName}`,
+        }),
+      });
 
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      const result = await response.json();
 
-    setFormData({ fullName: '', email: '', phone: '', message: '' });
+      if (response.ok) {
+        toast.success(
+          "Message sent successfully! I'll get back to you soon."
+        );
+
+        setFormData({
+          fullName: '',
+          email: '',
+          phone: '',
+          message: '',
+        });
+
+        setErrors({});
+      } else {
+        throw new Error(
+          result.errors?.map((error) => error.message).join(', ') ||
+          'Something went wrong. Please try again.'
+        );
+      }
+    } catch (error) {
+      toast.error(
+        error.message || 'Unable to send your message. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -81,7 +126,9 @@ function Contact() {
               value={formData.fullName}
               onChange={handleChange}
             />
-            {errors.fullName && <p className="field-error">{errors.fullName}</p>}
+            {errors.fullName && (
+              <p className="field-error">{errors.fullName}</p>
+            )}
           </div>
 
           <div className="mb-3">
@@ -97,7 +144,9 @@ function Contact() {
               value={formData.email}
               onChange={handleChange}
             />
-            {errors.email && <p className="field-error">{errors.email}</p>}
+            {errors.email && (
+              <p className="field-error">{errors.email}</p>
+            )}
           </div>
 
           <div className="mb-3">
@@ -127,15 +176,18 @@ function Contact() {
               value={formData.message}
               onChange={handleChange}
             />
-            {errors.message && <p className="field-error">{errors.message}</p>}
+            {errors.message && (
+              <p className="field-error">{errors.message}</p>
+            )}
           </div>
 
           <button
             type="submit"
             className="btn-cta-filled w-100 d-flex align-items-center justify-content-center gap-2 mt-4"
+            disabled={isSubmitting}
           >
             <FiSend />
-            Send via WhatsApp
+            {isSubmitting ? 'Sending...' : 'Send Message'}
           </button>
         </form>
       </div>
