@@ -284,8 +284,8 @@ body {
   border-radius: 5rem;
   overflow: hidden;
   background-color: var(--color-surface);
-  max-width: 400px;
-  max-height: 480px;
+  max-width: 340px;
+  max-height: 425px;
   margin: 0 auto;
 }
 
@@ -298,13 +298,7 @@ body {
   height: 100%;
   object-fit: cover;
   aspect-ratio: 4 / 5;
-  opacity: 0.85;
-  transition: opacity 0.3s ease;
   border-radius: 5rem;
-}
-
-.about-image-wrapper:hover img {
-  opacity: 1;
 }
 
 .section-heading {
