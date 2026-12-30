@@ -35,7 +35,7 @@ function GalleryFormModal({ onClose, onSuccess }) {
     try {
       await createGalleryImage(data);
       onSuccess();
-    } catch (err) {
+    } catch {
       setError('Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);

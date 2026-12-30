@@ -28,7 +28,7 @@ function Gallery() {
         {error && <p className="text-center projects-status">{error}</p>}
 
         {!loading && !error && (
-          <div className="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+          <div className="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-3">
             {images.map((img) => (
               <div className="col" key={img.id}>
                 <div className="gallery-item">
