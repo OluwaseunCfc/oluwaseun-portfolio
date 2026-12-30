@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight, FiShield } from 'react-icons/fi';
+import { Link, useNavigate } from 'react-router-dom';
+import { FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight, FiArrowLeft, FiShield } from 'react-icons/fi';
 import { login } from '../services/authService';
 
 function AdminLogin() {
@@ -116,6 +116,10 @@ function AdminLogin() {
           <p className="admin-secure-subtext">
             This area is restricted to the admin only.
           </p>
+          <Link to="/" className="admin-home-link">
+            <FiArrowLeft size={15} />
+            Back to Home
+          </Link>
         </div>
       </div>
     </div>
